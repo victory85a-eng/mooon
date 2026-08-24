@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", "Golos Text", sans-serif;
+  --font-sans: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-night-950: #050d1b;
+  --color-night-900: #081426;
+  --color-night-850: #0b1b33;
+  --color-night-800: #0e2240;
+  --color-night-700: #16324f;
+  --color-line: #1e3a5f;
+  --color-ink: #eaf2fb;
+  --color-dim: #8fa6c4;
+  --color-faint: #5d7699;
+
+  --color-moon-200: #fbf0ce;
+  --color-moon-300: #f7e3ae;
+  --color-moon-400: #f2d489;
+  --color-moon-500: #e3b45c;
+  --color-moon-600: #c89440;
+
+  --color-ice-300: #a8dcf0;
+  --color-ice-400: #7fc4e4;
+  --color-ice-500: #57a7ce;
+
+  --color-warm-400: #e5a876;
+  --color-rose-400: #d98b8b;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-night-950);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(242, 212, 137, 0.28);
+  color: #fbf0ce;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e3a5f transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ── панели прибора ───────────────────────────── */
+.panel {
+  position: relative;
+  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, rgba(22, 50, 79, 0.34), rgba(9, 22, 42, 0.78));
+  border-radius: 14px;
+  box-shadow: 0 18px 50px -28px rgba(0, 0, 0, 0.85);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(127, 196, 228, 0.06), transparent 55%);
+  pointer-events: none;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(30, 58, 95, 0.65);
+}
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+/* ── звёзды и атмосфера ───────────────────────── */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.12; transform: scale(0.6); }
+  50% { opacity: 0.9; transform: scale(1); }
+}
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  animation: twinkle 5s ease-in-out infinite;
+}
+@keyframes shoot {
+  0% { transform: translate3d(0, 0, 0) rotate(-24deg); opacity: 0; }
+  1.5% { opacity: 0.9; }
+  6% { transform: translate3d(-46vw, 22vw, 0) rotate(-24deg); opacity: 0; }
+  100% { transform: translate3d(-46vw, 22vw, 0) rotate(-24deg); opacity: 0; }
+}
+.shooting {
+  position: absolute;
+  width: 130px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(234, 242, 251, 0.9), transparent);
+  animation: shoot 14s linear infinite;
+  opacity: 0;
+}
+
+/* ── радарная развёртка ───────────────────────── */
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.radar-sweep {
+  position: absolute;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(242, 212, 137, 0) 0deg,
+    rgba(242, 212, 137, 0.14) 42deg,
+    rgba(127, 196, 228, 0.05) 60deg,
+    rgba(242, 212, 137, 0) 78deg
+  );
+  animation: radar-spin 9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 212, 137, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(242, 212, 137, 0); }
+}
+.live-dot {
+  animation: live-pulse 1.8s ease-out infinite;
+}
+
+/* ── слайдер «сутки» ──────────────────────────── */
+input[type="range"].sky-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].sky-range::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 999px;
+  background: transparent;
+}
+input[type="range"].sky-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 32%, #fbf0ce, #e3b45c 62%, #a5762c);
+  border: 2px solid #0b1b33;
+  box-shadow: 0 0 14px rgba(242, 212, 137, 0.75), 0 2px 6px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease;
+}
+input[type="range"].sky-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+input[type="range"].sky-range::-moz-range-track {
+  height: 12px;
+  border-radius: 999px;
+  background: transparent;
+}
+input[type="range"].sky-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 32%, #fbf0ce, #e3b45c 62%, #a5762c);
+  border: 2px solid #0b1b33;
+  box-shadow: 0 0 14px rgba(242, 212, 137, 0.75);
+}
+
+input[type="date"] {
+  color-scheme: dark;
+}
+
+/* ── появление секций ─────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.moon-marker {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-slow { animation: float-slow 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .shooting, .radar-sweep, .live-dot, .float-slow { animation: none !important; }
+  .reveal { transition: none; opacity: 1; transform: none; }
+  .moon-marker { transition: none; }
+}
