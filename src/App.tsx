@@ -121,6 +121,17 @@ function App() {
   const moonDirection = getCompassDirection(moonPos.az);
   const moonPhaseName = getMoonPhaseName(moonPos.phase);
 
+  // Сброс приложения
+  const resetApp = () => {
+    setCurrentTime(new Date());
+    setIsLive(true);
+    setCompassEnabled(false);
+    setDeviceHeading(null);
+    setCalibrationOffset(0);
+    setShowCalibration(false);
+    setLocation(CITIES[0]);
+  };
+
   return (
     <div className="min-h-screen relative">
       {/* Звёздное небо */}
@@ -354,6 +365,16 @@ function App() {
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Кнопка сброса */}
+        <div className="text-center mb-6">
+          <button
+            onClick={resetApp}
+            className="px-6 py-3 rounded-lg bg-red-900/30 border border-red-700/50 text-red-400 font-semibold hover:bg-red-900/50 transition-all"
+          >
+            🔄 СБРОСИТЬ ПРИЛОЖЕНИЕ
+          </button>
         </div>
 
         {/* Подвал */}
